@@ -4,17 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Reservations — Aurum Kitchen</title>
-<meta name="description" content="Reserve a table at Aurum Kitchen: pick a date, time and party size, and get a booking summary." />
-<meta name="theme-color" content="#0b0a08" />
+<meta name="description" content="Book a table at Aurum Kitchen: fourteen days ahead, live booking summary, validation. Self-built front-end demo by Eng Saber, no real booking." />
+<meta name="theme-color" content="#150f0b" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/styles.css" />
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<div class="demo-bar"><strong>DEMO</strong> Reservation flow by <b>Eng Saber</b>. No booking is made and no message is sent.</div>
-<header class="site-header">
+<div class="demo-bar"><strong>DEMO</strong> Sample restaurant site by <b>Eng Saber</b>. Aurum Kitchen is invented, the dishes are invented and no table is really booked.</div>
+
+<header class="site-header" id="top">
   <div class="container nav">
     <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span><span class="brand-text">Aurum<em>Kitchen</em></span></a>
     <nav class="nav-links" aria-label="Main">
@@ -23,106 +24,125 @@
       <a href="reserve.html" aria-current="page">Reservations</a>
       <a href="index.html#story">Story</a>
     </nav>
-    <a class="btn btn-gold nav-cta" href="#form">Book a table</a>
+    <a class="btn btn-fire nav-cta" href="#book">Book a table</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer" hidden>
-    <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="reserve.html">Reservations</a><a href="index.html#story">Story</a>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="reserve.html">Reservations</a>
+    <a href="index.html#story">Story</a>
   </div>
 </header>
 
 <main>
-  <section class="page-head">
+  <section class="page-hero">
+    <img src="img/reserve-table-1400.webp" srcset="img/reserve-table-700.webp 700w, img/reserve-table-1400.webp 1400w" sizes="100vw" alt="" width="1400" height="933" fetchpriority="high" />
     <div class="container">
       <span class="eyebrow">Fourteen days ahead</span>
       <h1>Book a table</h1>
-      <p class="lead">Choose a date and time, tell us how many of you there are, and we will hold the table for fifteen minutes past the hour.</p>
+      <p class="lead" style="color:#f3e5d2">Choose a date and a time, tell us how many of you there are, and we hold the table for fifteen minutes past the hour.</p>
     </div>
   </section>
 
-  <section class="section reserve-section" id="form">
+  <section class="section" id="book">
     <div class="container reserve-grid">
-      <form class="reserve-form" id="reserve-form" novalidate>
-        <div class="field-row">
-          <label class="field">Date
+      <form class="card-form" id="booking-form" novalidate>
+        <div class="grid-2">
+          <div class="field">
+            <label for="date">Date</label>
             <input id="date" name="date" type="date" required />
-            <small class="err" data-err="date"></small>
-          </label>
-          <label class="field">Time
-            <select id="time" name="time" required>
+            <span class="err" id="e-date"></span>
+          </div>
+          <div class="field">
+            <label for="time">Time</label>
+            <select id="time" name="time">
               <option value="">Choose a time</option>
-              <option>18:00</option><option>18:30</option><option>19:00</option>
-              <option>19:30</option><option>20:00</option><option>20:30</option>
-              <option>21:00</option><option>21:30</option><option>22:00</option>
             </select>
-            <small class="err" data-err="time"></small>
-          </label>
+            <span class="err" id="e-time"></span>
+          </div>
         </div>
-        <div class="field-row">
-          <label class="field">Party size
-            <select id="party" name="party" required>
-              <option value="">How many?</option>
-              <option>1</option><option>2</option><option>3</option><option>4</option>
-              <option>5</option><option>6</option><option>7</option><option>8</option>
-            </select>
-            <small class="err" data-err="party"></small>
-          </label>
-          <label class="field">Name
-            <input id="name" name="name" type="text" placeholder="Name on the booking" required />
-            <small class="err" data-err="name"></small>
-          </label>
+        <div class="field">
+          <label for="party">Party size</label>
+          <select id="party" name="party">
+            <option value="">How many?</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+            <option>9</option><option>10</option>
+          </select>
+          <span class="err" id="e-party"></span>
         </div>
-        <label class="field">Phone
-          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="So we can confirm" required />
-          <small class="err" data-err="phone"></small>
-        </label>
-        <label class="field">Anything we should know?
-          <textarea id="note" name="note" rows="2" placeholder="Allergies, a birthday, a quiet corner"></textarea>
-        </label>
-        <button class="btn btn-gold btn-block" type="submit">Hold this table</button>
-        <p class="fine">Demo only: nothing is sent, and no table is held.</p>
+        <div class="grid-2">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Name on the booking" autocomplete="name" />
+            <span class="err" id="e-name"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="So we can confirm" autocomplete="tel" />
+            <span class="err" id="e-phone"></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Anything we should know?</label>
+          <textarea id="notes" name="notes" placeholder="Allergies, a birthday, a quiet corner"></textarea>
+        </div>
+        <button class="btn btn-fire" type="submit" style="width:100%">Hold this table</button>
+        <p class="muted" style="font-size:.78rem;margin:.7rem 0 0">Demo only: nothing is sent, no table is held, no details are stored.</p>
+        <div class="confirm" id="confirm" hidden>
+          <strong>Table held — in this demo.</strong>
+          <span id="confirm-text"></span>
+        </div>
       </form>
 
-      <aside class="reserve-side">
-        <div class="summary-card" id="summary">
-          <h2>Your booking</h2>
-          <dl>
-            <div><dt>Date</dt><dd id="s-date">Not chosen</dd></div>
-            <div><dt>Time</dt><dd id="s-time">Not chosen</dd></div>
-            <div><dt>Party</dt><dd id="s-party">Not chosen</dd></div>
-            <div><dt>Name</dt><dd id="s-name">Not given</dd></div>
-          </dl>
-          <p class="summary-note" id="s-note">Pick a date, a time and a party size and this fills in as you go.</p>
+      <aside>
+        <div class="summary">
+          <img src="img/reserve-table-700.webp" srcset="img/reserve-table-400.webp 400w, img/reserve-table-700.webp 700w" sizes="(max-width:1000px) 92vw, 34vw" alt="A long dining table set with candles and flowers" width="700" height="467" loading="lazy" decoding="async" />
+          <div class="summary-body">
+            <h3>Your booking</h3>
+            <dl>
+              <dt>Date</dt><dd id="s-date">Not chosen</dd>
+              <dt>Time</dt><dd id="s-time">Not chosen</dd>
+              <dt>Party</dt><dd id="s-party">Not chosen</dd>
+              <dt>Name</dt><dd id="s-name">Not given</dd>
+            </dl>
+            <p class="hint">Pick a date, a time and a party size and this fills in as you go.</p>
+          </div>
         </div>
-        <div class="policy">
-          <h3>Good to know</h3>
-          <ul class="ticks">
-            <li>Tables are held for 15 minutes.</li>
-            <li>Parties of nine or more, please call.</li>
-            <li>Free cancellation until four hours before.</li>
-          </ul>
-        </div>
+        <ul class="house-rules">
+          <li>Tables are held for fifteen minutes.</li>
+          <li>Parties of nine or more, please call.</li>
+          <li>Free cancellation until four hours before.</li>
+          <li>Two vegetarian plates on every menu.</li>
+        </ul>
       </aside>
-    </div>
-    <div class="container">
-      <div class="confirm" id="confirm" hidden role="status">
-        <h2>Table held</h2>
-        <p id="confirm-text"></p>
-        <p class="fine">This is a demo: the reference is made up and nothing was sent.</p>
-      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="container foot-grid">
-    <div><a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span><span class="brand-text">Aurum<em>Kitchen</em></span></a><p>A self-built demo by Eng Saber: a reservation flow with validation and a live summary.</p></div>
-    <div><h3>Visit</h3><p class="muted">4 Kiln Lane (demo address)<br />Tue–Sun from 18:00</p></div>
-    <div><h3>Elsewhere</h3><a href="index.html">Home</a><a href="menu.html">Menu</a></div>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span><span class="brand-text" style="color:var(--cream)">Aurum<em>Kitchen</em></span></a>
+        <p>A charcoal grill and forty seats. A demo site built by Eng Saber: the restaurant, the menu and the address are invented.</p>
+      </div>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reserve.html">Reservations</a>
+        <a href="index.html#story">Story</a>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> Aurum Kitchen — a front-end demo by Eng Saber.</span>
+      <span>Photography from Unsplash, credited in CREDITS.md. Nothing here is a real booking.</span>
+    </div>
   </div>
-  <div class="container copyright">© <span id="year"></span> Aurum Kitchen — demo only.</div>
 </footer>
-<script src="js/site.js" defer></script>
-<script src="js/reserve.js" defer></script>
+
+<script src="js/site.js"></script>
+<script src="js/reserve.js"></script>
 </body>
 </html>

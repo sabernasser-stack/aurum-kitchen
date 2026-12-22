@@ -1,69 +1,79 @@
-/* Aurum Kitchen — reservation form: validation, live summary, confirmation. */
+/* Aurum Kitchen — reservation form: dates, slots, validation, live summary. */
 (function () {
   "use strict";
-  var $ = function (s) { return document.querySelector(s); };
-  var form = $("#reserve-form");
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("booking-form");
   if (!form) return;
 
-  var date = $("#date"), time = $("#time"), party = $("#party"), name = $("#name"), phone = $("#phone"), note = $("#note");
-  var today = new Date();
-  var min = new Date(today.getTime() + 86400000);
-  date.min = min.toISOString().slice(0, 10);
-  date.value = min.toISOString().slice(0, 10);
+  var date = $("date"), time = $("time"), party = $("party"), name = $("name"), phone = $("phone"), notes = $("notes");
+  var confirmBox = $("confirm"), confirmText = $("confirm-text");
 
-  function setErr(key, msg) {
-    var field = form.elements[key];
-    var slot = document.querySelector('[data-err="' + key + '"]');
-    if (field) field.classList.toggle("bad", Boolean(msg));
-    if (slot) slot.textContent = msg || "";
+  function iso(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  /* fourteen days ahead, starting today */
+  var today = new Date();
+  var last = new Date(today.getTime() + 13 * 86400000);
+  date.min = iso(today);
+  date.max = iso(last);
+  date.value = iso(today);
+
+  /* half-hour slots, 18:00 to 22:30 */
+  for (var h = 18; h <= 22; h++) {
+    for (var m = 0; m < 60; m += 30) {
+      if (h === 22 && m === 30) continue;
+      var opt = document.createElement("option");
+      opt.value = opt.textContent = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+      time.appendChild(opt);
+    }
   }
 
   function prettyDate(value) {
     if (!value) return "Not chosen";
-    var d = new Date(value + "T00:00:00");
+    var parts = value.split("-");
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     return d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
   }
 
-  function summary() {
-    $("#s-date").textContent = prettyDate(date.value);
-    $("#s-time").textContent = time.value || "Not chosen";
-    $("#s-party").textContent = party.value ? party.value + (party.value === "1" ? " guest" : " guests") : "Not chosen";
-    $("#s-name").textContent = name.value.trim() || "Not given";
-    $("#s-note").textContent = time.value && party.value
-      ? "Table for " + party.value + " at " + time.value + ". We hold it for fifteen minutes."
-      : "Pick a date, a time and a party size and this fills in as you go.";
+  function paint() {
+    $("s-date").textContent = prettyDate(date.value);
+    $("s-time").textContent = time.value || "Not chosen";
+    $("s-party").textContent = party.value ? (party.value + (party.value === "1" ? " guest" : " guests")) : "Not chosen";
+    $("s-name").textContent = name.value.trim() || "Not given";
   }
 
-  [date, time, party, name].forEach(function (el) { el.addEventListener("input", summary); el.addEventListener("change", summary); });
-
-  function validate() {
-    var errors = {};
-    if (!date.value) errors.date = "Choose a date.";
-    if (!time.value) errors.time = "Choose a time.";
-    if (!party.value) errors.party = "How many of you?";
-    if (name.value.trim().length < 2) errors.name = "Tell us who the table is for.";
-    var digits = phone.value.replace(/[^0-9+]/g, "");
-    if (digits.length < 7) errors.phone = "A phone number we can reach you on.";
-    Object.keys(errors).forEach(function (k) { setErr(k, errors[k]); });
-    ["date", "time", "party", "name", "phone"].forEach(function (k) { if (!errors[k]) setErr(k, ""); });
-    return { ok: Object.keys(errors).length === 0, errors: errors };
+  function setErr(field, slot, text) {
+    slot.textContent = text || "";
+    field.style.borderColor = text ? "rgba(189,63,42,.75)" : "";
   }
+
+  [date, time, party, name, phone, notes].forEach(function (el) {
+    el.addEventListener("input", paint);
+    el.addEventListener("change", paint);
+  });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    var result = validate();
-    if (!result.ok) {
-      var first = Object.keys(result.errors)[0];
-      if (form.elements[first]) form.elements[first].focus();
-      return;
-    }
-    var ref = "AUR-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-    $("#confirm-text").textContent = name.value.trim() + ", a table for " + party.value + " on " +
-      prettyDate(date.value) + " at " + time.value + " is held under reference " + ref + ".";
-    var box = $("#confirm");
-    box.hidden = false;
-    box.scrollIntoView({ behavior: "smooth", block: "center" });
+    var bad = false;
+
+    if (!date.value) { setErr(date, $("e-date"), "Pick a date."); bad = true; } else setErr(date, $("e-date"), "");
+    if (!time.value) { setErr(time, $("e-time"), "Pick a time."); bad = true; } else setErr(time, $("e-time"), "");
+    if (!party.value) { setErr(party, $("e-party"), "How many of you?"); bad = true; }
+    else if (Number(party.value) > 8) { setErr(party, $("e-party"), "Nine or more, please call us."); bad = true; }
+    else setErr(party, $("e-party"), "");
+    if (name.value.trim().length < 2) { setErr(name, $("e-name"), "A name for the booking."); bad = true; } else setErr(name, $("e-name"), "");
+    if (!/^[+0-9()\s-]{7,}$/.test(phone.value.trim())) { setErr(phone, $("e-phone"), "A number we can reach you on."); bad = true; } else setErr(phone, $("e-phone"), "");
+
+    if (bad) { confirmBox.hidden = true; return; }
+
+    confirmText.textContent = prettyDate(date.value) + " at " + time.value + " for " + party.value +
+      (party.value === "1" ? " guest" : " guests") + ", under " + name.value.trim() +
+      ". A real booking would be confirmed by phone; this demo sends nothing and holds nothing.";
+    confirmBox.hidden = false;
+    confirmBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    paint();
   });
 
-  summary();
+  paint();
 })();
