@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aurum Kitchen — charcoal grill, black and gold</title>
+<meta name="description" content="Aurum Kitchen: a charcoal-grill restaurant site with menu, story and a table reservation flow. Self-built front-end demo by Eng Saber." />
+<meta name="theme-color" content="#0b0a08" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="demo-bar"><strong>DEMO</strong> Sample restaurant site by <b>Eng Saber</b>. Aurum Kitchen is invented and no table is really booked.</div>
+<header class="site-header" id="top">
+  <div class="container nav">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span><span class="brand-text">Aurum<em>Kitchen</em></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="reserve.html">Reservations</a>
+      <a href="#story">Story</a>
+    </nav>
+    <a class="btn btn-gold nav-cta" href="reserve.html">Book a table</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="reserve.html">Reservations</a>
+    <a href="#story">Story</a>
+    <a href="reserve.html" class="drawer-cta">Book a table</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <div class="glow g1"></div><div class="glow g2"></div>
+      <div class="embers"></div>
+    </div>
+    <div class="container hero-inner">
+      <span class="eyebrow">Charcoal grill · est. 2019</span>
+      <h1>Cooked over fire,<br /><span class="gold">served after dark.</span></h1>
+      <p class="lead">Forty seats, one grill, a menu that changes with the market. We open at six and stop taking orders when the charcoal runs out.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="reserve.html">Book a table</a>
+        <a class="btn btn-ghost" href="menu.html">See the menu</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>Open</b> Tue–Sun, 18:00–23:30</li>
+        <li><b>Tables</b> 40 seats, 8 at the counter</li>
+        <li><b>Where</b> 4 Kiln Lane (demo address)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section signatures">
+    <div class="container">
+      <header class="section-head">
+        <span class="eyebrow">From the grill</span>
+        <h2>Three plates worth the wait</h2>
+      </header>
+      <div class="dish-grid" id="signature-grid"></div>
+      <p class="center"><a class="link-gold" href="menu.html">Full menu, twenty-two dishes →</a></p>
+    </div>
+  </section>
+
+  <section class="section story" id="story">
+    <div class="container story-grid">
+      <div class="story-copy">
+        <span class="eyebrow">The room</span>
+        <h2>One grill, and a rule about fire</h2>
+        <p>Everything that can be cooked over coals is cooked over coals. The grill is lit at four in the afternoon and burns down by midnight; when it is out, the kitchen closes, whatever the clock says.</p>
+        <p>The room is dark on purpose: black walls, brass lamps, linen the colour of old paper. You should be able to see your food and your company, and not much else.</p>
+        <ul class="ticks">
+          <li>Produce bought the same morning, menu rewritten weekly</li>
+          <li>Two vegetarian plates on every menu, never an afterthought</li>
+          <li>Walk-ins welcome at the eight-seat counter</li>
+        </ul>
+      </div>
+      <div class="story-art" aria-hidden="true">
+        <div class="plate-art">
+          <span class="coal c1"></span><span class="coal c2"></span><span class="coal c3"></span>
+          <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hours">
+    <div class="container hours-grid">
+      <div>
+        <span class="eyebrow">Reservations</span>
+        <h2>Tables open fourteen days ahead</h2>
+        <p class="muted">Parties of five or more, call us. Cancellations are free until four hours before.</p>
+        <a class="btn btn-gold" href="reserve.html">Choose a date</a>
+      </div>
+      <ul class="hours-list">
+        <li><span>Tuesday – Thursday</span><b>18:00 – 23:00</b></li>
+        <li><span>Friday – Saturday</span><b>18:00 – 23:30</b></li>
+        <li><span>Sunday</span><b>17:30 – 22:30</b></li>
+        <li><span>Monday</span><b class="closed">Closed</b></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span><span class="brand-text">Aurum<em>Kitchen</em></span></a>
+      <p>A self-built demo by Eng Saber: a restaurant site in black and gold, built to show layout, menu filtering and a reservation flow.</p>
+    </div>
+    <div><h3>Visit</h3><p class="muted">4 Kiln Lane (demo address)<br />Tue–Sun from 18:00</p></div>
+    <div><h3>Elsewhere</h3><a href="menu.html">Menu</a><a href="reserve.html">Reservations</a><a href="#story">Story</a></div>
+  </div>
+  <div class="container copyright">© <span id="year"></span> Aurum Kitchen — demo only.</div>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reservations — Aurum Kitchen</title>
+<meta name="description" content="Reserve a table at Aurum Kitchen: pick a date, time and party size, and get a booking summary." />
+<meta name="theme-color" content="#0b0a08" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="demo-bar"><strong>DEMO</strong> Reservation flow by <b>Eng Saber</b>. No booking is made and no message is sent.</div>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span><span class="brand-text">Aurum<em>Kitchen</em></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="reserve.html" aria-current="page">Reservations</a>
+      <a href="index.html#story">Story</a>
+    </nav>
+    <a class="btn btn-gold nav-cta" href="#form">Book a table</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="reserve.html">Reservations</a><a href="index.html#story">Story</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Fourteen days ahead</span>
+      <h1>Book a table</h1>
+      <p class="lead">Choose a date and time, tell us how many of you there are, and we will hold the table for fifteen minutes past the hour.</p>
+    </div>
+  </section>
+
+  <section class="section reserve-section" id="form">
+    <div class="container reserve-grid">
+      <form class="reserve-form" id="reserve-form" novalidate>
+        <div class="field-row">
+          <label class="field">Date
+            <input id="date" name="date" type="date" required />
+            <small class="err" data-err="date"></small>
+          </label>
+          <label class="field">Time
+            <select id="time" name="time" required>
+              <option value="">Choose a time</option>
+              <option>18:00</option><option>18:30</option><option>19:00</option>
+              <option>19:30</option><option>20:00</option><option>20:30</option>
+              <option>21:00</option><option>21:30</option><option>22:00</option>
+            </select>
+            <small class="err" data-err="time"></small>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">Party size
+            <select id="party" name="party" required>
+              <option value="">How many?</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+            </select>
+            <small class="err" data-err="party"></small>
+          </label>
+          <label class="field">Name
+            <input id="name" name="name" type="text" placeholder="Name on the booking" required />
+            <small class="err" data-err="name"></small>
+          </label>
+        </div>
+        <label class="field">Phone
+          <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="So we can confirm" required />
+          <small class="err" data-err="phone"></small>
+        </label>
+        <label class="field">Anything we should know?
+          <textarea id="note" name="note" rows="2" placeholder="Allergies, a birthday, a quiet corner"></textarea>
+        </label>
+        <button class="btn btn-gold btn-block" type="submit">Hold this table</button>
+        <p class="fine">Demo only: nothing is sent, and no table is held.</p>
+      </form>
+
+      <aside class="reserve-side">
+        <div class="summary-card" id="summary">
+          <h2>Your booking</h2>
+          <dl>
+            <div><dt>Date</dt><dd id="s-date">Not chosen</dd></div>
+            <div><dt>Time</dt><dd id="s-time">Not chosen</dd></div>
+            <div><dt>Party</dt><dd id="s-party">Not chosen</dd></div>
+            <div><dt>Name</dt><dd id="s-name">Not given</dd></div>
+          </dl>
+          <p class="summary-note" id="s-note">Pick a date, a time and a party size and this fills in as you go.</p>
+        </div>
+        <div class="policy">
+          <h3>Good to know</h3>
+          <ul class="ticks">
+            <li>Tables are held for 15 minutes.</li>
+            <li>Parties of nine or more, please call.</li>
+            <li>Free cancellation until four hours before.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+    <div class="container">
+      <div class="confirm" id="confirm" hidden role="status">
+        <h2>Table held</h2>
+        <p id="confirm-text"></p>
+        <p class="fine">This is a demo: the reference is made up and nothing was sent.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div><a class="brand" href="index.html"><span class="mark" aria-hidden="true">A</span><span class="brand-text">Aurum<em>Kitchen</em></span></a><p>A self-built demo by Eng Saber: a reservation flow with validation and a live summary.</p></div>
+    <div><h3>Visit</h3><p class="muted">4 Kiln Lane (demo address)<br />Tue–Sun from 18:00</p></div>
+    <div><h3>Elsewhere</h3><a href="index.html">Home</a><a href="menu.html">Menu</a></div>
+  </div>
+  <div class="container copyright">© <span id="year"></span> Aurum Kitchen — demo only.</div>
+</footer>
+<script src="js/site.js" defer></script>
+<script src="js/reserve.js" defer></script>
+</body>
+</html>
