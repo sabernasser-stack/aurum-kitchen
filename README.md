@@ -1,5 +1,8 @@
 # Aurum Kitchen
 
+![Aurum Kitchen — the site scrolling itself, from the hero to the footer](docs/preview.gif)
+
+
 A three-page restaurant site cooked in warm colour and real photography: charcoal grill, twenty-two dishes, and a table reservation flow that fills in as you choose.
 
 **Live demo:** https://sabernasser-stack.github.io/aurum-kitchen/
