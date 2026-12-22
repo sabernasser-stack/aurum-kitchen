@@ -1,17 +1,12 @@
 # Aurum Kitchen
 
-![Aurum Kitchen — the site scrolling itself, from the hero to the footer](docs/preview.gif)
-
+![Aurum Kitchen at work: the hero, the dish cards, the gallery, and the reservation band](docs/preview.gif)
 
 A three-page restaurant site cooked in warm colour and real photography: charcoal grill, twenty-two dishes, and a table reservation flow that fills in as you choose.
 
 **Live demo:** https://sabernasser-stack.github.io/aurum-kitchen/
 
-![Aurum Kitchen home page](docs/preview.png)
-
-## What this is
-
-A **self-built demo by Eng Saber**, made to show front-end and interface work. Aurum Kitchen is an invented restaurant: the dishes, the prices and the address are made up, and the reservation form does not send anything anywhere. The photographs are real, from Unsplash, credited in [CREDITS.md](CREDITS.md). It is not client work.
+**This is a self-built demo by Eng Saber**, made to show front-end and interface work. Aurum Kitchen is an invented restaurant: the dishes, the prices and the address are made up, and the reservation form does not send anything anywhere. The photographs are real, from Unsplash, credited in [CREDITS.md](CREDITS.md). It is not client work.
 
 ## What it demonstrates
 
